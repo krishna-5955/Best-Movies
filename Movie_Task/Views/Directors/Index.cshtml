@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Movie_Task.Models.Director>
+
+@{
+    ViewBag.Title = "Directors";
+}
+
+<h2>Directors</h2>
+
+<div class="director-list">
+    @foreach (var d in Model)
+    {
+        <a class="director-link"
+           href='@Url.Action("Details", "Directors", new { id = d.Id })'>
+            @d.Name
+        </a>
+    }
+</div>
+
+
+<style>
+    .director-list {
+        max-width: 400px;
+        margin-top: 20px;
+    }
+
+    /* BLOCK LEVEL LINK */
+    .director-link {
+        display: block; /* 🔹 This makes it block level */
+        padding: 10px 15px;
+        margin-bottom: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .director-link:hover {
+            background-color: #f5f5f5;
+        }
+</style>

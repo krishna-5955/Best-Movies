@@ -1,0 +1,31 @@
+﻿@model Movie_Task.Models.Director
+
+@{
+    ViewBag.Title = Model.Name + " Movies";
+}
+
+<h2>Best Movies</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Movie Name</th>
+            <th>Hero</th>
+            <th>Heroine</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model.Movies)
+        {
+            <tr>
+                <td>@m.Title</td>
+                <td>@m.Hero</td>
+                <td>@m.Heroine</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    @Html.ActionLink("← Back to Directors", "Index", "Directors")
+</p>
